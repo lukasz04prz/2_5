@@ -15,7 +15,14 @@
   })
 
   cw1.addEventListener("click", function () {
-    //TODO
+    //TODO Filtrowanie postów po userId: 
+    const cw1 = document.getElementById('userId')
+      fetch(`https://jsonplaceholder.typicode.com/posts?userId=${cw1.value}`)
+      .then(response => response.json())
+      .then(array => {
+        console.log(array)
+        answer.innerHTML = JSON.stringify(array);
+      })
   })
 
   cw2.addEventListener("click", function () {
